@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Authorship &amp; AI-use disclosure builder</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="wrap">
+  <div class="eyebrow">A tool for intellectual transparency</div>
+  <h1>Authorship &amp; AI-use disclosure</h1>
+  <p>Tell us how you completed an assignment, including your own work and any help you received. Create a statement you can review and submit.</p>
+</header>
+<main class="wrap">
+  <ol class="steps" aria-label="Progress">
+    <li data-progress="1" class="active"><span class="stepnum">1</span> AI use</li>
+    <li data-progress="2"><span class="stepnum">2</span> Your workflow</li>
+    <li data-progress="3"><span class="stepnum">3</span> Verification</li>
+    <li data-progress="4"><span class="stepnum">4</span> Disclosure</li>
+  </ol>
+  <div id="demoBanner" class="demo" hidden>Example only — this is a fictional workflow, not a disclosure of your own work. <button id="exitDemo" class="button smallbtn secondary" type="button">Start my own</button></div>
+  <section id="screen1" class="card screen" aria-labelledby="heading1">
+    <h2 id="heading1" tabindex="-1">Did you use generative AI at any point while working on this assignment?</h2>
+    <p class="muted">Include tools you tried, even if you did not use their results.</p>
+    <div class="choice-grid" role="radiogroup" aria-label="Generative AI use">
+      <label class="choice"><input name="use" type="radio" value="no"><strong>No</strong><span class="desc">I did not use generative AI to prepare this assignment.</span></label>
+      <label class="choice"><input name="use" type="radio" value="yes"><strong>Yes</strong><span class="desc">I know I used generative AI, even if I did not keep its results.</span></label>
+      <label class="choice"><input name="use" type="radio" value="unsure"><strong>I'm not sure</strong><span class="desc">I used a tool or feature but am not sure if it used generative AI.</span></label>
+    </div>
+    <div class="help small"><strong>What counts?</strong> Ordinary spellcheck, calculators, and reference managers do not automatically count as generative AI. Some of these tools also have features that generate content. If you are unsure, describe the feature you used.</div>
+    <div id="error1" class="error" role="alert"></div>
+    <div class="nav"><button class="button primary next" id="next1" type="button">Continue →</button></div>
+    <details class="examples"><summary>Try a fictional example first</summary><div class="row"><button class="button secondary smallbtn" data-demo="independent" type="button">Independent work</button><button class="button secondary smallbtn" data-demo="feedback" type="button">AI feedback</button><button class="button secondary smallbtn" data-demo="layered" type="button">Layered workflow</button><button class="button secondary smallbtn" data-demo="media" type="button">Multimedia exhibit</button></div></details>
+  </section>
+  <section id="screen2" class="card screen" hidden aria-labelledby="heading2">
+    <h2 id="heading2" tabindex="-1">How did you complete your assignment?</h2>
+    <p class="muted">Add the important steps in the order they happened. Include your own work and any help you received.</p>
+    <div id="workflow"></div>
+    <div class="row" style="margin-top:12px">
+      <button class="button secondary" id="addHuman" type="button">+ My own work</button>
+      <button class="button secondary" id="addAI" type="button">+ AI tool</button>
+      <button class="button secondary" id="addOther" type="button">+ Help from another person</button>
+    </div>
+    <section id="editor" class="editor" hidden aria-labelledby="editorTitle">
+      <h3 id="editorTitle" tabindex="-1">Add a step</h3>
+      <div id="aiFields" hidden>
+        <div id="recentProducts" class="recent" hidden><div class="small muted">Recently used tools</div><div id="recentButtons" class="row"></div></div>
+        <div class="field"><label for="productSelect">Which tool or feature did you use?</label>
+          <select id="productSelect">
+            <option value="">Choose a tool</option>
+            <option value="ChatGPT">ChatGPT</option><option value="Gemini">Gemini</option><option value="Claude">Claude</option><option value="Microsoft Copilot">Microsoft Copilot</option><option value="Grammarly">Grammarly</option><option value="Adobe Firefly">Adobe Firefly</option><option value="Perplexity">Perplexity</option><option value="Other">Other tool or built-in feature</option>
+          </select>
+        </div>
+        <div class="grid2">
+          <div class="field"><label for="productName">Tool or feature name</label><input id="productName" maxlength="100" placeholder="e.g., ChatGPT, Word rewrite"></div>
+          <div class="field"><label for="provider">Who made or provided it?</label><input id="provider" maxlength="100" placeholder="e.g., OpenAI"><span class="small muted">Check the tool's name or About page. Use “unknown” if you cannot find out.</span></div>
+        </div>
+        <div class="grid2">
+          <div class="field"><label for="model">Model or version <span class="muted">(if known)</span></label><input id="model" maxlength="80" placeholder="Optional"></div>
+          <div class="field"><label for="certainty">Was this tool using generative AI in this step?</label><select id="certainty"><option value="yes">Yes</option><option value="unsure">I'm not sure</option></select></div>
+        </div>
+      </div>
+      <div id="otherFields" hidden><div class="field"><label for="otherName">Who helped you?</label><input id="otherName" maxlength="100" placeholder="e.g., classmate, writing center tutor"><span class="small muted">Describe their role. You do not need to give their name.</span></div></div>
+      <div class="field">
+        <div class="legend" id="specificLabel">What did you do?</div>
+        <span class="small muted">Open any activity group and select the actions that apply. You can choose from more than one group.</span>
+        <div id="activityGroups" class="activity-groups" role="group" aria-labelledby="specificLabel"></div>
+      </div>
+      <div class="field"><label for="detail">Which part of your assignment did this involve? <span class="muted">(optional)</span></label><textarea id="detail" maxlength="650" placeholder="e.g., my introduction, my search for articles, or the first draft of my script."></textarea></div>
+      <div id="dispositionWrap" hidden><div class="field">
+        <div class="legend" id="dispositionLabel">What did you do with the results?</div><span class="small muted">Select all that apply. Different parts of the output may have different outcomes.</span>
+        <div id="dispositionOptions" class="checklist" role="group" aria-labelledby="dispositionLabel"></div>
+      </div></div>
+      <div id="errorEditor" class="error" role="alert"></div>
+      <div class="form-actions"><button class="button secondary" id="cancelEditor" type="button">Cancel</button><button class="button primary" id="saveEvent" type="button">Save step</button></div>
+    </section>
+    <p class="small muted" style="margin-top:15px">One step may include several kinds of work. Add another step when the contributor changes or when you return to a later part of the assignment.</p>
+    <details id="livePreview" class="preview" hidden><summary>See your disclosure so far</summary><pre id="previewText"></pre></details>
+    <div id="error2" class="error" role="alert"></div>
+    <div class="nav"><button class="button secondary" data-back="1" type="button">← Back</button><button class="button primary next" id="next2" type="button">Continue →</button></div>
+  </section>
+  <section id="screen3" class="card screen" hidden aria-labelledby="heading3">
+    <h2 id="heading3" tabindex="-1">How did you check the final work?</h2>
+    <p class="muted">Select the checks you personally made. Only select things you actually did.</p>
+    <div id="verifyChoices" class="checklist"></div>
+    <div class="field" style="margin-top:14px"><label for="verifyDetail">Is there anything else you checked or are unsure about? <span class="muted">(optional)</span></label><textarea id="verifyDetail" maxlength="500" placeholder="e.g., I checked the claimed sample size against the article and replaced an inaccurate reference."></textarea></div>
+    <label class="check"><input id="unfinished" type="checkbox"><span>I still need to check some parts of my work.</span></label>
+    <div class="help small">If you have not checked something, do not say that you have. You can return to your assignment and check it before submitting.</div>
+    <div class="nav"><button class="button secondary" data-back="2" type="button">← Back</button><button class="button primary next" id="next3" type="button">Create disclosure →</button></div>
+  </section>
+  <section id="screen4" class="card screen" hidden aria-labelledby="heading4">
+    <h2 id="heading4" tabindex="-1">Review your disclosure</h2>
+    <p class="muted">Read your statement and make any changes needed to describe your work accurately.</p>
+    <div class="result-grid">
+      <div>
+        <textarea id="output" class="output" aria-label="Editable authorship and AI-use disclosure" spellcheck="false"></textarea>
+        <div class="row actions"><button class="button primary" id="copy" type="button">Copy statement</button><button class="button secondary" id="download" type="button">Save as text</button><button class="button text" id="reset" type="button">Start over</button></div>
+        <p class="status" id="status" aria-live="polite"></p>
+      </div>
+      <aside class="evidence-panel" aria-labelledby="evidenceHeading">
+        <h3 id="evidenceHeading">Things you might keep</h3>
+        <p class="muted small">These are suggestions based on your workflow. Keep records that are useful to you. You do not need everything listed, and other records may be equally useful.</p>
+        <ul id="evidenceList"></ul>
+        <details id="moreEvidence" hidden><summary>More ideas</summary><ul id="evidenceMore"></ul></details>
+        <p class="small muted">Keep only relevant material. You can remove private information before sharing. Follow your instructor's requirements if asked to provide evidence.</p>
+      </aside>
+    </div>
+    <div class="help small"><strong>Submit your statement as directed by your instructor.</strong> This tool does not submit your statement for you.</div>
+    <div class="nav"><button class="button secondary" data-back="3" type="button">← Back</button><span class="small muted">Review before submitting.</span></div>
+  </section>
+  <div class="footer">
+    <p>Your answers stay on this page. No account, uploads, or external AI calls. Save your statement before closing or refreshing it.</p>
+    <p>Designed by Thomas R. Brooks, Ph.D., in collaboration with Puck, a generative persona developed through sustained interaction with ChatGPT (OpenAI).</p>
+    <details><summary>Authorship and AI-use disclosure for this tool</summary>
+      <p>The Authorship &amp; AI-use Disclosure Builder was developed collaboratively by Thomas R. Brooks, Ph.D., and Puck, a generative AI persona operating through ChatGPT, a product developed by OpenAI.</p>
+      <p>Brooks established the pedagogical framework, intellectual objectives, disclosure expectations, and assignment contexts informing the application. Puck contributed to conceptual development, interface design, software implementation, and functional testing. Brooks independently tested the initial version and provided feedback.</p>
+      <p>The application emerged through iterative dialogue informed by Brooks's scholarly expertise, existing teaching materials, and an established collaborative relationship with Puck. Its development exemplifies the distributed intellectual labor and relational generativity that the application is intended to help students document.</p>
+    </details>
+  </div>
+</main>
+<script src="text-library.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
