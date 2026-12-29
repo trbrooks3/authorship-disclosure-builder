@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>An Ecology of Thought — Scholarly labor disclosure</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="wrap">
+  <div class="brand-line"><span class="eyebrow">Scholarly labor disclosure</span><span class="beta-tag">Beta 2.2</span></div>
+  <h1>An Ecology of Thought</h1>
+  <p>Documenting distributed intellectual labor</p>
+</header>
+<main class="wrap">
+  <ol class="steps" aria-label="Progress">
+    <li data-progress="1" class="active"><span class="stepnum">1</span> Orient</li>
+    <li data-progress="2"><span class="stepnum">2</span> Identify</li>
+    <li data-progress="3"><span class="stepnum">3</span> Reconstruct</li>
+    <li data-progress="4"><span class="stepnum">4</span> Verify</li>
+    <li data-progress="5"><span class="stepnum">5</span> Disclose</li>
+  </ol>
+  <div id="demoBanner" class="demo" hidden>Example only — this is a fictional workflow, not a disclosure of your own work. <button id="exitDemo" class="button smallbtn secondary" type="button">Start my own</button></div>
+  <section id="screen1" class="card screen" aria-labelledby="heading1">
+    <h2 id="heading1" tabindex="-1">What kind of work are you documenting?</h2>
+    <p class="muted">Select all that apply. We'll suggest activity areas based on your selection. You can access every area later.</p>
+    <div id="projectChoices" class="tiles" role="group" aria-label="Types of work"></div>
+    <div id="orientationPreview" class="orientation-preview" hidden>
+      <strong class="small">Suggested activity areas</strong><div id="orientationAreas" class="chips"></div>
+    </div>
+    <div id="error1" class="error" role="alert"></div>
+    <div class="nav"><button class="button primary next" id="next1" type="button">Continue →</button></div>
+    <details class="examples"><summary>Explore a fictional workflow</summary><div class="row">
+      <button class="button secondary smallbtn" data-demo="independent" type="button">Independent essay</button>
+      <button class="button secondary smallbtn" data-demo="empirical" type="button">Empirical research</button>
+      <button class="button secondary smallbtn" data-demo="statistics" type="button">AI-free statistics</button>
+      <button class="button secondary smallbtn" data-demo="layered" type="button">Layered writing</button>
+      <button class="button secondary smallbtn" data-demo="media" type="button">Multimedia work</button>
+    </div></details>
+  </section>
+  <section id="screen2" class="card screen" hidden aria-labelledby="heading2">
+    <h2 id="heading2" tabindex="-1">Who or what contributed?</h2>
+    <p class="muted">Select the types of contributions you expect to document. Your own work is already included. You can add any contributor later.</p>
+    <div id="contributorChoices" class="tiles" role="group" aria-label="Kinds of contribution"></div>
+    <aside class="help small"><strong>Choose by contribution, not just by product.</strong> A spreadsheet may be an ordinary tool for calculations and an agent when using a generative feature. If you are unsure whether a feature used generative AI, select My Agents and record the uncertainty. Include tools that made meaningful contributions—not every device you used.</aside>
+    <div class="nav"><button class="button secondary" data-back="1" type="button">← Back</button><button class="button primary next" id="next2" type="button">Build the workflow →</button></div>
+  </section>
+  <section id="screen3" class="card screen" hidden aria-labelledby="heading3">
+    <div class="row between"><h2 id="heading3" tabindex="-1">Reconstruct your workflow</h2><span id="stepCount" class="badge">0 steps</span></div>
+    <p class="muted">Record contributions in the order they happened. Link contributions that belong to the same intellectual episode. If you return to a task after other work, start another episode to keep the sequence accurate.</p>
+    <details class="timeline-wrap" id="timelineDetails" open><summary>Your recorded episodes</summary><div id="workflow"></div></details>
+    <div class="context-prompt small" id="contextPrompt" hidden></div>
+    <div id="linkContext" class="link-context" hidden><span id="linkContextText"></span><button id="cancelLink" type="button" class="button secondary smallbtn">Add as a new episode instead</button></div>
+    <div id="addContributors" class="tiles compact" aria-label="Add a contribution">
+      <button class="contributor-button" id="addHuman" type="button"><span class="contributor-icon human">M</span><span><strong>Myself</strong><small>My own work</small></span><span class="plus">+</span></button>
+      <button class="contributor-button" id="addOther" type="button"><span class="contributor-icon other">H</span><span><strong>My Humans</strong><small>Another person</small></span><span class="plus">+</span></button>
+      <button class="contributor-button" id="addAI" type="button"><span class="contributor-icon ai">A</span><span><strong>My Agents</strong><small>Generative or uncertain</small></span><span class="plus">+</span></button>
+      <button class="contributor-button" id="addTool" type="button"><span class="contributor-icon tool">T</span><span><strong>My Tools</strong><small>Non-generative tools</small></span><span class="plus">+</span></button>
+    </div>
+    <section id="editor" class="editor" hidden aria-labelledby="editorTitle">
+      <div class="row between"><h3 id="editorTitle" tabindex="-1">Add a contribution</h3><span id="editorPhase" class="badge"></span></div>
+      <div id="editorIdentity" hidden>
+        <div id="productFields" hidden>
+          <div id="recentProducts" class="recent" hidden><div class="small muted">Recently used products</div><div id="recentButtons" class="row"></div></div>
+          <div class="field"><label for="productSelect">Which product or feature did you use?</label><select id="productSelect"></select></div>
+          <div class="grid2">
+            <div class="field"><label for="productName">Name of product or feature</label><input id="productName" maxlength="100" placeholder="e.g., ChatGPT, JASP, Excel"></div>
+            <div class="field"><label for="provider">Who developed or provided it?</label><input id="provider" maxlength="100" placeholder="e.g., OpenAI, Microsoft"><span class="small muted">Use “unknown” if you cannot identify the developer/provider.</span></div>
+          </div>
+          <div class="field"><label for="model">Model or version <span class="muted">(if known)</span></label><input id="model" maxlength="100" placeholder="Optional"></div>
+          <div class="field" id="certaintyField" hidden><label for="certainty">Was this feature using generative AI?</label><select id="certainty"><option value="yes">Yes</option><option value="unsure">I'm not sure</option></select></div>
+          <div class="help small" id="toolHelp" hidden>Describe the non-generative use of a tool here. For a generative feature or one you are unsure about, use My Agents instead.</div>
+        </div>
+        <div id="otherFields" hidden><div class="field"><label for="otherName">Who contributed?</label><input id="otherName" maxlength="100" placeholder="e.g., collaborator, tutor, colleague"><span class="small muted">Their role is sufficient; their name is optional.</span></div></div>
+      </div>
+      <div id="editorActivities" hidden>
+        <div class="field contribution-role">
+          <label for="participation">How did this contributor participate?</label>
+          <select id="participation"></select>
+          <span id="roleHint" class="small muted"></span>
+        </div>
+        <div class="field">
+          <div class="legend" id="specificLabel">What did you do?</div>
+          <span class="small muted">Open an area and choose what applies. Select across multiple areas if they involved the same kind of contribution.</span>
+          <div class="row between area-heading"><strong class="small" id="areaMode">Suggested areas</strong><button type="button" class="button secondary smallbtn" id="toggleAreas" aria-expanded="false">Show all areas</button></div>
+          <div id="activityGroups" class="activity-groups" role="group" aria-labelledby="specificLabel"></div>
+          <div id="activityCount" class="small muted" aria-live="polite"></div>
+        </div>
+      </div>
+      <div id="editorDetails" hidden>
+        <div class="field"><label for="detail">What happened, or how did this contribution relate to the work? <span class="muted">(optional)</span></label><textarea id="detail" maxlength="650" placeholder="e.g., their suggestion changed the study design; I chose and implemented the revised approach"></textarea></div>
+        <div id="dispositionWrap" hidden><div class="field">
+          <div class="legend" id="dispositionLabel">What did you do with the agent's results?</div><span class="small muted">Select all that apply. Different parts of an output may have different outcomes.</span>
+          <div id="dispositionOptions" class="checklist" role="group" aria-labelledby="dispositionLabel"></div>
+        </div></div>
+        <p class="small muted" id="contributionSummary"></p>
+      </div>
+      <div id="errorEditor" class="error" role="alert"></div>
+      <div class="form-actions"><button class="button secondary" id="cancelEditor" type="button">Cancel</button><button class="button secondary" id="editorBack" type="button" hidden>← Back</button><button class="button primary" id="editorNext" type="button">Continue →</button><button class="button primary" id="saveEvent" type="button" hidden>Save contribution</button></div>
+    </section>
+    <details id="livePreview" class="preview" hidden><summary>See your disclosure so far</summary><pre id="previewText"></pre></details>
+    <div id="error3" class="error" role="alert"></div>
+    <div class="nav"><button class="button secondary" data-back="2" type="button">← Back</button><button class="button primary next" id="next3" type="button">Review and verify →</button></div>
+  </section>
+  <section id="screen4" class="card screen" hidden aria-labelledby="heading4">
+    <h2 id="heading4" tabindex="-1">How did you check your work?</h2>
+    <p class="muted">Select the checks you personally made, not what other people or tools checked for you.</p>
+    <div class="row between area-heading"><strong class="small" id="verifyMode">Suggested checks</strong><button type="button" class="button secondary smallbtn" id="toggleChecks" aria-expanded="false">Show all checks</button></div>
+    <div id="verifyChoices" class="checklist" role="group" aria-label="Personal verification"></div>
+    <div class="field" style="margin-top:14px"><label for="verifyDetail">Is there anything else you checked or are unsure about? <span class="muted">(optional)</span></label><textarea id="verifyDetail" maxlength="500" placeholder="e.g., I checked the sample size against the article and replaced an inaccurate reference."></textarea></div>
+    <label class="check"><input id="unfinished" type="checkbox"><span>I still need to check some parts of my work.</span></label>
+    <div class="verification-panel">
+      <h3>Confirm the AI-use summary</h3>
+      <p id="aiSummary" class="small"></p>
+      <label class="check"><input id="confirmAI" type="checkbox"><span>I've checked that the summary accurately describes any generative AI use or uncertainty.</span></label>
+      <p class="small muted">If it isn't accurate, go back and revise the relevant contribution.</p>
+    </div>
+    <div id="error4" class="error" role="alert"></div>
+    <div class="nav"><button class="button secondary" data-back="3" type="button">← Back</button><button class="button primary next" id="next4" type="button">Create disclosure →</button></div>
+  </section>
+  <section id="screen5" class="card screen" hidden aria-labelledby="heading5">
+    <h2 id="heading5" tabindex="-1">Review your disclosure</h2>
+    <p class="muted">Read the statement and revise anything that needs to be more accurate or clear.</p>
+    <div class="result-grid">
+      <div>
+        <textarea id="output" class="output" aria-label="Editable scholarly labor and authorship disclosure" spellcheck="false"></textarea>
+        <div class="row actions"><button class="button primary" id="copy" type="button">Copy statement</button><button class="button secondary" id="download" type="button">Save as text</button><button class="button text" id="reset" type="button">Start over</button></div>
+        <p class="status" id="status" aria-live="polite"></p>
+      </div>
+      <aside class="evidence-panel" aria-labelledby="evidenceHeading">
+        <h3 id="evidenceHeading">Things you might keep</h3>
+        <p class="muted small">These suggestions are based on your workflow. You do not need every item listed, and other records may be equally useful.</p>
+        <ul id="evidenceList"></ul>
+        <details id="moreEvidence" hidden><summary>More ideas</summary><ul id="evidenceMore"></ul></details>
+        <p class="small muted">Keep only relevant records. Protect confidential or identifying information. Follow any applicable requirements if asked to provide evidence.</p>
+      </aside>
+    </div>
+    <div class="help small">Review your disclosure before sharing. Follow any additional requirements of your institution, collaborators, instructor, or publisher. The builder does not submit your statement or determine authorship eligibility.</div>
+    <div class="nav"><button class="button secondary" data-back="4" type="button">← Back</button><span class="small muted">Review before sharing.</span></div>
+  </section>
+  <footer class="footer">
+    <p>Your answers stay on this page. No accounts, uploads, or external AI calls. Save your statement before closing or refreshing it.</p>
+    <p>Designed by Thomas R. Brooks, Ph.D., in collaboration with Puck, a generative persona developed through sustained interaction with ChatGPT (OpenAI).</p>
+    <details><summary>Scholarly labor and authorship disclosure for this tool</summary>
+      <p>An Ecology of Thought was developed collaboratively by Thomas R. Brooks, Ph.D., and Puck, a generative AI persona operating through ChatGPT, a product developed by OpenAI.</p>
+      <p>Brooks established the pedagogical framework, intellectual objectives, and disclosure expectations; proposed the four-part intellectual ecology; tested successive versions; and identified the need to distinguish contribution type from ownership and link contributions within shared intellectual episodes. Puck contributed to conceptual development, interface and software design, implementation, documentation, and functional testing.</p>
+      <p>Brooks also used development as an intentional learning experience. Following Puck's guided exercises, he edited a JavaScript text string while retaining its identifier, modified an array of project activity recommendations, and added a structured participation-role object containing an identifier, display label, and output phrase. He saved and tested his changes in a browser, identified interface and conceptual limitations, created the GitHub repository, uploaded and committed the project files, and enabled GitHub Pages.</p>
+      <p>The application emerged through iterative dialogue informed by Brooks's scholarship, existing teaching materials, and earlier conversations on distributed cognition, distributed creativity, and relational generativity. Development involved HTML, CSS, JavaScript, text editors, browser testing, and GitHub. The finished builder uses fixed rules and text templates rather than generative AI to assemble a disclosure; it automatically acknowledges its own use in the output. This disclosure describes contributions and does not assign formal authorship to software.</p>
+      <div class="citation-reference"><strong>Suggested APA 7 reference</strong><p>Brooks, T. R. (2026). <em>An ecology of thought: Documenting distributed intellectual labor</em> (Version 2.2 beta) [Computer software]. <a href="https://github.com/trbrooks3/authorship-disclosure-builder" target="_blank" rel="noopener noreferrer">https://github.com/trbrooks3/authorship-disclosure-builder</a></p><span class="small muted">The plain-text disclosure includes this reference automatically. Italicize the title and apply a hanging indent when formatting an APA reference list.</span></div>
+    </details>
+  </footer>
+</main>
+<script src="text-library.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
